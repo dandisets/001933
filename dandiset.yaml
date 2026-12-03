@@ -27,9 +27,29 @@ access:
   schemaKey: AccessRequirements
   status: dandi:OpenAccess
 assetsSummary:
-  numberOfBytes: 0
-  numberOfFiles: 0
+  approach:
+  - name: behavioral approach
+    schemaKey: ApproachType
+  dataStandard:
+  - identifier: RRID:SCR_015242
+    name: Neurodata Without Borders (NWB)
+    schemaKey: StandardsType
+  measurementTechnique:
+  - name: analytical technique
+    schemaKey: MeasurementTechniqueType
+  - name: behavioral technique
+    schemaKey: MeasurementTechniqueType
+  numberOfBytes: 471198475
+  numberOfFiles: 27
+  numberOfSubjects: 27
   schemaKey: AssetsSummary
+  species:
+  - identifier: http://purl.obolibrary.org/obo/NCBITaxon_10090
+    name: Mus musculus - House mouse
+    schemaKey: SpeciesType
+  variableMeasured:
+  - ProcessingModule
+  - BehavioralTimeSeries
 citation: Chen, Chuyu; He, Qianzi; Tombesi, Giulia; Napier, Eve; Jaconelli, Matthew;
   Moreno-Ramos, Oscar Andrés; Serio, Hannah; Naaldijk, Yahaira; Promes, Vanessa; Schneeweis,
   Amanda; Quinn, Kaitlyn; Nasios, Christopher; Greggio, Elisa; Kozorovitskiy, Yevgenia;
