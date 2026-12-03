@@ -55,8 +55,8 @@ citation: Chen, Chuyu; He, Qianzi; Tombesi, Giulia; Napier, Eve; Jaconelli, Matt
   Amanda; Quinn, Kaitlyn; Nasios, Christopher; Greggio, Elisa; Kozorovitskiy, Yevgenia;
   Arango, Daniel; Khan, Amir R.; Alessi, Dario R.; Dombeck, Daniel A.; Hilfiker, Sabine;
   Awatramani, Rajeshwar; Parisiadou, Loukia (2026) Leucine-rich repeat kinase 2 impairs
-  the release sites of Parkinson’s disease vulnerable dopamine axons (Version draft)
-  [Data set]. DANDI Archive. https://dandiarchive.org/dandiset/001933/draft
+  the release sites of Parkinson’s disease vulnerable dopamine axons (Version 0.261203.1325)
+  [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.001933/0.261203.1325
 contributor:
 - affiliation:
   - identifier: https://ror.org/01d74sk53
@@ -350,6 +350,7 @@ contributor:
   - dcite:Funder
   schemaKey: Organization
 dateCreated: '2026-07-27T09:19:31.794920+00:00'
+datePublished: '2026-12-03T13:25:55.438488+00:00'
 description: 'Parkinson’s disease (PD) is defined pathologically by loss of dopamine-producing
   neurons in the substantia nigra pars compacta (SNc). Yet synaptic dysfunction emerges
   much earlier, making it essential to define the mechanisms that drive early nigrostriatal
@@ -374,10 +375,11 @@ description: 'Parkinson’s disease (PD) is defined pathologically by loss of do
   proteomics, imaging and source data of the paper are deposited in PRIDE, the BioImage
   Archive and Zenodo, and are listed under related resources together with the analysis
   code.'
+doi: 10.48324/dandi.001933/0.261203.1325
 ethicsApproval:
 - identifier: IS00019736
   schemaKey: EthicsApproval
-id: DANDI:001933/draft
+id: DANDI:001933/0.261203.1325
 identifier: DANDI:001933
 keywords:
 - fiber photometry
@@ -392,9 +394,21 @@ keywords:
 license:
 - spdx:CC-BY-4.0
 manifestLocation:
-- https://api.dandiarchive.org/api/dandisets/001933/versions/draft/assets/
+- https://dandiarchive.s3.amazonaws.com/dandisets/001933/0.261203.1325/assets.yaml
 name: Leucine-rich repeat kinase 2 impairs the release sites of Parkinson’s disease
   vulnerable dopamine axons
+publishedBy:
+  endDate: '2026-12-03T13:25:55.438488+00:00'
+  id: urn:uuid:1f25fc05-7ee9-456d-a26e-21cd4a5b1466
+  name: DANDI publish
+  schemaKey: PublishActivity
+  startDate: '2026-12-03T13:25:55.438488+00:00'
+  wasAssociatedWith:
+  - id: urn:uuid:771f2f8f-a33e-4411-b640-718946604af2
+    identifier: RRID:SCR_017571
+    name: DANDI API
+    schemaKey: Software
+    version: 0.1.0
 relatedResource:
 - name: Leucine-rich repeat kinase 2 impairs the release sites of Parkinson’s disease
     vulnerable dopamine axons
@@ -491,9 +505,70 @@ relatedResource:
   resourceType: dcite:Software
   schemaKey: Resource
   url: https://github.com/DombeckLab/lrrk2_photometry_analysis
+releaseNotes: "Corrections and additions since version 0.260825.1457. The fluorescence
+  and treadmill data are unchanged.                                              \
+  \                                                                              \
+  \                                                                              \
+  \       \n                                                                     \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \             \n  Corrections                                                  \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \                   \n  - Mice 3742 and 4885: the stimulation powers in OptogeneticEpochsTable
+  were assigned from the wrong stimulation sequence. They now follow the sequence
+  shown by the amplitude of the raw stimulation trigger.                         \
+  \                                                                              \
+  \      \n  - Mice 4652 and 740: a 0.5 ms artifact in the stimulation trigger was
+  counted as a train, which gave rows with a pulse length of 0 ms. Each session now
+  has 64 trains with the correct pulse parameters.                               \
+  \                                                                              \
+  \     \n  - FiberPhotometryTable: each file listed the fibers of both recording
+  sites (four rows). It now holds the one implanted fiber of that mouse, with one
+  row per excitation wavelength (470 and 405 nm).                                \
+  \                                                                              \
+  \       \n  - The dF/F series have the unit \"percent\" (previously \"a.u.\"). \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \                 \n  - intertrain_interval_in_ms in OptogeneticEpochsTable is NaN
+  (previously a constant 20000). Trains are delivered in pairs of the same power 15.3
+  to 15.5 s apart; the spacing is given by start_time.                           \
+  \                                                                              \
+  \            \n  - Descriptions corrected: the treadmill velocity has no zero offset
+  removed and reads about 2.2 m/s at rest; the corrected fluorescence series state
+  the baseline subtraction; the OptogeneticEpochsTable description lists the eight
+  stimulation powers and the two train types.                                    \
+  \     \n                                                                       \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \           \n  Additions                                                      \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \                 \n  - RawOptoStimulationVoltage and RawCameraTriggerVoltage: the
+  raw stimulation and camera trigger channels at 2 kHz, so that stimulation onsets
+  and the 100 Hz binning can be recomputed from the files.                       \
+  \                                                                              \
+  \               \n  - Ontology references (HERD) for the species, the institution
+  and the anatomical locations of the fiber and the virus injections.            \
+  \                                                                              \
+  \                                                                              \
+  \                 \n  - A meanings table with HED annotations for the stimulation_on
+  column of OptogeneticEpochsTable.                                              \
+  \                                                                              \
+  \                                                                              \
+  \                \n                                                            \
+  \                                                                              \
+  \                                                                              \
+  \                                                                              \
+  \                      \n  Reading the files requires pynwb 4.2.0 or newer."
 repository: https://dandiarchive.org
 schemaKey: Dandiset
 schemaVersion: 0.7.0
-url: https://dandiarchive.org/dandiset/001933/draft
-version: draft
+url: https://dandiarchive.org/dandiset/001933/0.261203.1325
+version: 0.261203.1325
 wasGeneratedBy: []
